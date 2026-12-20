@@ -1,0 +1,77 @@
+
+import type { Payment } from "../types/ride";
+
+export const payments: Payment[] = [
+  {
+    id: "PAY-001",
+    rideId: "RID-501",
+    amount: 450,
+    method: "UPI",
+    status: "Success",
+    transactionId: "TXN-10001",
+  },
+  {
+    id: "PAY-002",
+    rideId: "RID-502",
+    amount: 120,
+    method: "Card",
+    status: "Success",
+    transactionId: "TXN-10002",
+  },
+  {
+    id: "PAY-003",
+    rideId: "RID-503",
+    amount: 340,
+    method: "UPI",
+    status: "Success",
+    transactionId: "TXN-10003",
+  },
+  {
+    id: "PAY-004",
+    rideId: "RID-503",
+    amount: 340,
+    method: "UPI",
+    status: "Success",
+    transactionId: "TXN-10004",
+  },
+  {
+    id: "PAY-005",
+    rideId: "RID-504",
+    amount: 400,
+    method: "Card",
+    status: "Success",
+    transactionId: "TXN-10005",
+  },
+  {
+    id: "PAY-006",
+    rideId: "RID-505",
+    amount: 350,
+    method: "UPI",
+    status: "Success",
+    transactionId: "TXN-10006",
+  },
+  {
+    id: "PAY-007",
+    rideId: "RID-506",
+    amount: 100,
+    method: "Wallet",
+    status: "Success",
+    transactionId: "TXN-10007",
+  },
+  {
+    id: "PAY-008",
+    rideId: "RID-507",
+    amount: 350,
+    method: "UPI",
+    status: "Success",
+    transactionId: "TXN-10008",
+  },
+  {
+    id: "PAY-009",
+    rideId: "RID-507",
+    amount: 350,
+    method: "UPI",
+    status: "Success",
+    transactionId: "TXN-10009",
+  },
+];

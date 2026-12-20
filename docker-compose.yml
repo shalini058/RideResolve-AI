@@ -1,0 +1,108 @@
+
+services:
+
+  postgres:
+    image: postgres:17
+    container_name: rideresolve-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: rideresolve
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rideresolve"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: rideresolve-redis
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:6379:6379"
+
+    volumes:
+      - redis_data:/data
+
+    command: redis-server --appendonly yes
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    image: rideresolve-backend:1.0
+    build:
+      context: ./backend
+
+    container_name: rideresolve-backend
+    restart: unless-stopped
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/rideresolve
+      REDIS_URL: redis://redis:6379/0
+      FRONTEND_URL: http://localhost:8081
+
+    expose:
+      - "8000"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+    command:
+      - sh
+      - -c
+      - >
+        python -m app.db.init_db &&
+        python -m app.db.seed &&
+        python -m uvicorn app.main:app
+        --host 0.0.0.0 --port 8000
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  frontend:
+    image: rideresolve-frontend:1.0
+    build:
+      context: ./frontend
+
+    container_name: rideresolve-frontend
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8081:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
