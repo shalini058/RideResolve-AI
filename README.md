@@ -221,6 +221,35 @@ GitHub Actions is configured to automatically perform the following operations o
 - Perform TypeScript validation.
 - Generate the frontend production build.
 
+## AWS Cloud Deployment
+
+RideResolve AI is deployed on an AWS EC2 instance running Ubuntu, using Docker Compose to orchestrate the frontend, backend, PostgreSQL and Redis services.
+
+### Deployment Highlights
+
+- Containerized React frontend served through Nginx.
+- FastAPI backend with REST API integration.
+- Persistent PostgreSQL storage and Redis caching.
+- Automated container startup and health checks.
+- Secure application access through SSH port forwarding.
+- GitHub Actions CI for automated backend testing and frontend build validation.
+- Successfully verified cloud frontend accessibility and backend service connectivity.
+
+### Engineering Highlights
+
+- Database-level duplicate refund protection.
+- Concurrent refund approval testing.
+- Structured exception handling and request validation.
+- AI-assisted dispute investigation with rule-based fallback.
+- Human-controlled simulated refund decisions.
+- Audit logging for dispute and refund operations.
+- 73 automated backend tests passed in the local testing environment.
+
+### Current Limitations
+
+The application uses simulated ride and payment data. Refunds do not initiate actual financial transactions. Cloud deployment currently operates in rule-based mode and is restricted to private SSH access. Authentication and live LLM validation remain future enhancements.
+
+
 ## Future Enhancements
 
 - JWT authentication and role-based access control.
